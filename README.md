@@ -14,3 +14,11 @@ Plain HTML with no build step and no external dependencies. Open `index.html` in
 ## Live site
 
 Served with GitHub Pages from the `main` branch.
+
+## Privacy
+
+The pages make no requests to other sites: no analytics, no cookies, no ads, and no fonts or scripts from outside services. The Inter font is bundled inside the pages. Lesson progress and display preferences are kept only in the visitor's own browser (`localStorage`) and are never sent anywhere.
+
+## Credits
+
+Inter font by Rasmus Andersson, used under the SIL Open Font License 1.1 (see `OFL-Inter.txt`).
