@@ -17,7 +17,7 @@ Served with GitHub Pages from the `main` branch.
 
 ## Privacy
 
-The pages make no requests to other sites: no analytics, no cookies, no ads, and no fonts or scripts from outside services. The Inter font is bundled inside the pages. Lesson progress and display preferences are kept only in the visitor's own browser (`localStorage`) and are never sent anywhere.
+The pages make no requests to other sites: no analytics, no cookies, no ads, and no fonts or scripts from outside services. The Inter font is bundled inside the pages. Each page also carries a Content Security Policy, so the browser itself refuses any request to another site, and a no-referrer policy, so following a course link does not tell that site where the visitor came from. Lesson progress and display preferences are kept only in the visitor's own browser (`localStorage`) and are never sent anywhere.
 
 ## Credits
 
