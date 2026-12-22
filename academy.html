@@ -63,7 +63,7 @@ nav.top a.home{color:#d2d2d7;font-size:14px}
 
 /* anatomy map */
 .anat{margin-top:56px;background:#0d0d10;border:1px solid #222;border-radius:32px;padding:clamp(18px,3vw,36px)}
-.anat h3{font-size:20px;color:#fff;margin-bottom:4px}
+.anat h2{letter-spacing:-.02em;font-size:20px;color:#fff;margin-bottom:4px}
 .anat .sub{color:#86868b;font-size:15px;margin-bottom:22px}
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}
 .fnode{position:relative;background:#1c1c1e;border-radius:20px;padding:18px 16px;color:#f5f5f7;text-decoration:none!important;display:flex;flex-direction:column;gap:6px;border:1px solid transparent;transition:border-color .3s,transform .3s}
@@ -115,7 +115,7 @@ nav.top a.home{color:#d2d2d7;font-size:14px}
 .panel.dk{background:#0d0d10;color:#f5f5f7;--mute:#a1a1a6;--line:#2c2c2e;--soft:#1c1c1e;--card:#1c1c1e;border:1px solid #222}
 .panel h4{font-size:18px;margin-bottom:14px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-.try{margin-top:28px;border-left:3px solid var(--c,var(--blue));padding:6px 0 6px 18px;max-width:66ch}
+.try{margin-top:28px;background:var(--soft);border-radius:16px;padding:16px 20px;max-width:66ch}
 .try b{display:block;margin-bottom:4px}
 .try span{color:var(--mute)}
 .modfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:40px}
@@ -182,7 +182,9 @@ input[type=range]{width:100%;accent-color:var(--blue);height:30px}
 .ragview{margin-top:18px;background:var(--card);border-radius:20px;padding:22px;min-height:260px;border:1px solid var(--line)}
 .ragview h4{font-size:20px;margin-bottom:6px}
 .ragview .d{color:var(--mute);margin-bottom:16px;max-width:64ch}
-.chunk{border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:15px;background:var(--soft);border-left:4px solid var(--c,var(--line))}
+.chunk{border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:15px;background:var(--soft)}
+/* the edge colour says which document a chunk came from */
+.chunk[style*="--c"]{border-left:4px solid var(--c)}
 .vec{font:13px/1.6 ui-monospace,Menlo,monospace;color:var(--mute);overflow-wrap:anywhere}
 .hit{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}
 .hit b{font-variant-numeric:tabular-nums;color:var(--green)}
@@ -827,7 +829,7 @@ kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-b
 @media (max-width:980px){
  .lcap{display:block;padding:2px 4px 10px;min-height:86px}
  .lcap .sh{font-size:12px}.lcap h2{font-size:20px;line-height:1.2;margin-top:6px}.lcap p{font-size:16.5px;line-height:1.35;font-weight:550;margin-top:4px}
- .stepcard>.sh,.stepcard>h3,.stepcard>.cap1{display:none}.stepcard{padding:10px 18px}.stepcard .more{border:0;margin:0;padding:0}
+ .stepcard>.sh,.stepcard>h2,.stepcard>.cap1{display:none}.stepcard{padding:10px 18px}.stepcard .more{border:0;margin:0;padding:0}
 }
 @media (max-width:640px){
  #ls{padding-top:12px}
@@ -853,9 +855,29 @@ kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-b
 @media (max-width:640px){#stage{max-height:max(300px,calc(100vh - 372px));max-height:max(300px,calc(100svh - 372px))}}
 @media (max-width:640px){.sb{min-width:0}.sb span{overflow:hidden;text-overflow:ellipsis;max-width:100%}}
 @media (min-width:641px){.sb{padding:4px 8px 5px}.sb b{font-size:15.5px}}
+
+/* ===== v8: review fixes ===== */
+.skip{position:fixed;left:12px;top:-80px;z-index:200;background:var(--ink);color:var(--bg);font-weight:600;padding:12px 18px;border-radius:12px}.skip:focus{top:8px}
+#content{outline:none;scroll-margin-top:58px}
+.tbs:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.stepcard h2{font-size:22px;margin:10px 0 8px;line-height:1.2}.ovc h2{font-size:22px;color:#fff;margin-top:4px}
+.sb{border-left-width:1px}.sb.ok,.sb.bad,.sb.warn{border-left-width:3px}
+@media (max-width:980px){
+ .tbm{width:44px;height:44px}.tblogo{min-height:44px}.tree a,.part a{min-height:44px}.part a{display:flex;align-items:center}
+ .ctrls button,.ctrls .stylesw button{min-height:44px}.ctrls button.ic{width:44px}.ctrls .stylesw{padding:0}.ctrls .stylesw button{min-width:44px;border-radius:980px}
+ .more>summary{min-height:44px}.btn.sm{min-height:44px}
+}
+@media (max-width:640px){.ctrls button{padding:0 9px}#stage{max-height:max(300px,calc(100vh - 378px));max-height:max(300px,calc(100svh - 378px))}}
+@media (max-width:374px){.ctrls{flex-wrap:wrap;justify-content:flex-start}}
+/* number boxes and buttons share a row only when both fit */
+@media (min-width:641px){.stop{flex-wrap:wrap}.strip{flex:1 1 auto;flex-wrap:wrap}}
+@media (min-width:375px) and (max-width:389px){.ctrls{gap:4px}.ctrls button{padding:0 7px;font-size:13px}}
+@media (min-width:641px){.ctrls{flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end}}
+@media (min-width:981px) and (max-width:1180px){.pl{grid-template-columns:minmax(0,1fr) 290px}}
 </style>
 </head>
 <body>
+<a class="skip" href="#content" id="skip">Skip to content</a>
 <div id="app">
  <header class="tb">
   <button class="tbm" id="tbmenu" aria-label="Course menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -868,7 +890,7 @@ kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-b
  <div class="shell">
   <aside class="tree" id="tree" aria-label="Course lessons"></aside>
   <div class="scrim" id="scrim"></div>
-  <div class="view">
+  <main class="view" id="content" tabindex="-1">
    <div id="ov"></div>
    <div id="ls" hidden>
     <div class="lh"><p class="crumb" id="lcrumb"></p><div class="lhrow"><h1 id="ltitle"></h1><div class="chips" id="lchips"></div></div><p class="hook" id="lhook"></p></div>
@@ -886,7 +908,7 @@ kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-b
     <section class="deep" aria-label="Optional notes"><h2>Want more?</h2><p>Optional: longer notes, real code and extra hands-on demos.</p><button class="btn ghost sm" id="deeptg" aria-expanded="false" aria-controls="ldeep">Show notes, code and demos</button><div id="ldeep" hidden></div></section>
     <nav class="lnav" id="lnav" aria-label="Lessons"></nav>
    </div>
-  </div>
+  </main>
  </div>
  <div class="mbar"><button id="mback">← Back</button><button id="mnext">Next →</button></div>
 </div>
@@ -904,12 +926,12 @@ kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-b
 <header class="hero">
   <div class="wrap">
     <p class="kicker">AI Academy · about 8 hours · beginner to builder</p>
-    <h1>How AI apps<br><span class="grad">actually work.</span></h1>
+    <h1>How AI apps<br>actually work.</h1>
     <p class="lede">28 short lessons, about 8 hours in total. Take them all in one weekend or spread them over the 12-week plan. Every lesson has an animated diagram, a quick check, real Python code and a hands-on lab.</p>
     <div class="cta"><a class="btn" href="#/m-intro/1">Start lesson 1</a><a class="btn ghost" href="#capstone">See the final project</a></div>
 
     <div class="anat" id="anatomy">
-      <h3>The anatomy of an AI app</h3>
+      <h2>The anatomy of an AI app</h2>
       <p class="sub">Every modern AI product is some mix of these parts. Press play to follow one question through the whole flow, or tap a part to learn it.</p>
       <div class="flow" id="flowA"></div>
       <div class="flow2" id="flowB"></div>
@@ -2166,7 +2188,7 @@ print(crew.kickoff(inputs={"topic": "electric scooters in India"}))</pre></div>
 <section class="cap" id="capstone" style="--c:#ff8a3d">
   <div class="wrap">
     <p class="kicker">Final project · putting it all together</p>
-    <h2>Build "Ask my docs":<br><span class="grad">a real AI assistant.</span></h2>
+    <h2>Build "Ask my docs":<br>a real AI assistant.</h2>
     <p class="lede" style="font-size:clamp(18px,2vw,22px);color:#a1a1a6;max-width:58ch;margin-top:18px">You'll combine every module: an API call, a good prompt, RAG over your files, a tool, an MCP connection, an agent loop, evals and guardrails. Ship it to a friend.</p>
     <ol class="steps" id="capsteps"></ol>
     <div class="stretch" id="stretch"></div>
@@ -2481,7 +2503,7 @@ cards('nlptasks',[['Sentiment analysis','Is this review positive or negative?'],
 
 /* ---- week 4: LangChain flow ---- */
 {const el=document.getElementById('lcflow');if(el){const lc=[['Input','{"topic": "vector databases"}','You call chain.invoke() with a dictionary of variables.'],['Prompt template','System: friendly teacher\nUser: Explain vector databases…','The template fills in {topic} and builds the message list.'],['Chat model','ChatAnthropic → API call','The model receives the messages and generates a reply.'],['Output parser','AIMessage → str','The parser pulls out the plain text (or JSON) you need.'],['Result','"A vector database stores…"','Your code gets a clean string back. Each block is swappable.']];
- let i=-1,t=null;const draw=()=>{el.innerHTML=lc.map(([b,c],k)=>`<div class="${k===i?'on':''}"><b>${b}</b><code>${esc(c)}</code></div>`).join('');$('#lccap').textContent=i<0?'chain = prompt | llm | parser — press run to follow the data through.':lc[i][2]};
+ let i=-1,t=null;const draw=()=>{el.innerHTML=lc.map(([b,c],k)=>`<div class="${k===i?'on':''}"><b>${b}</b><code>${esc(c)}</code></div>`).join('');$('#lccap').textContent=i<0?'chain = prompt | llm | parser. Press run to follow the data through.':lc[i][2]};
  $('#lcplay').onclick=()=>{clearInterval(t);i=0;draw();t=setInterval(()=>{if(i>=lc.length-1){clearInterval(t);return}i++;draw()},reduce?900:1600)};draw()}}
 
 /* ---- week 5: fine-tuning ---- */
@@ -3853,7 +3875,7 @@ document.querySelectorAll('.done-btn').forEach(b=>b.addEventListener('click',()=
 
 /* overview extras: continue button */
 function renderOv(){const next=mods.find(([id])=>!done[id]);const n=mods.filter(([id])=>done[id]).length;
- ovx.innerHTML=`<div class="wrap"><div class="ovc"><div><p class="kicker" style="margin:0">${n?`You've finished ${n} of ${mods.length} lessons`:'New here? Start at lesson 1. About 16 minutes'}</p><h3>${next?(n?'Continue: ':'Start: ')+next[1]:'All lessons complete'}</h3></div>${next?`<a class="btn" href="#/${next[0]}/1">${n?'Continue':'Start lesson 1'} →</a>`:''}</div></div>`}
+ ovx.innerHTML=`<div class="wrap"><div class="ovc"><div><p class="kicker" style="margin:0">${n?`You've finished ${n} of ${mods.length} lessons`:'New here? Start at lesson 1. About 16 minutes'}</p><h2>${next?(n?'Continue: ':'Start: ')+next[1]:'All lessons complete'}</h2></div>${next?`<a class="btn" href="#/${next[0]}/1">${n?'Continue':'Start lesson 1'} →</a>`:''}</div></div>`}
 
 /* stage */
 const svg=$('#stage');
@@ -3949,7 +3971,7 @@ function renderStep(prevVis){const L=LS[cur],S=L.S[step],N=L.S.length,c=MCOL[met
  const ch=S.c?`<div class="chg"><p class="cl2">What changed</p>${S.c.map(([s,t])=>`<p><i class="${s==='+'?'p':s==='−'?'m':'t'}">${s}</i>${t}</p>`).join('')}</div>`:'';
  const nx=step<N-1?`Next: ${L.S[step+1].n||L.S[step+1].t}`:qkDue()?'Quick check':(meta[cur].i<order.length-1?`Next lesson: ${meta[order[meta[cur].i+1]].t}`:'Back to overview');
  const cap=(CAP[cur]||[])[step]||'';
- $('#lstep').innerHTML=`<div class="sh"><span>Step ${step+1} / ${N}</span><em style="--t:${tc}">${S.g}</em></div><h3>${S.t}</h3>${cap?`<p class="cap1">${cap}</p>`:''}<details class="more" ${moreOpen||!cap?'open':''}><summary>Explain more</summary><div class="sx">${S.x}</div>${key}${ch}</details>
+ $('#lstep').innerHTML=`<div class="sh"><span>Step ${step+1} / ${N}</span><em style="--t:${tc}">${S.g}</em></div><h2>${S.t}</h2>${cap?`<p class="cap1">${cap}</p>`:''}<details class="more" ${moreOpen||!cap?'open':''}><summary>Explain more</summary><div class="sx">${S.x}</div>${key}${ch}</details>
  <div class="snav"><button class="btn ghost sm" id="sback" ${step===0&&meta[cur].i===0?'disabled':''}>← Back</button><button class="btn sm" id="snext">${nx} →</button></div><p class="keys"><kbd>←</kbd><kbd>→</kbd> step · <kbd>R</kbd> replay · <kbd>P</kbd> play lesson</p>`;
  $('#lcap').innerHTML=`<div class="sh"><span>Step ${step+1} / ${N}</span><em style="--t:${tc}">${S.g}</em></div><h2>${S.t}</h2>${cap?`<p>${cap}</p>`:''}`;
  $('#ls').classList.toggle('later',step>0);renderQk();
@@ -3976,7 +3998,7 @@ let qk={},qkAsked=null,qkNow={};try{qk=JSON.parse(localStorage.getItem('academy-
 function qkDue(){return !!QK[cur]&&qk[cur]==null&&qkAsked!==cur}
 let qkFor=null;
 function renderQk(){const q=QK[cur],el=$('#lquiz'),last=step===LS[cur].S.length-1;el.hidden=!q||!last;if(!q||qkFor===cur)return;qkFor=cur;qkNow={};
- el.innerHTML=`<h2>Quick check</h2><p>Two questions, no pressure. ${qk[cur]!=null?`Last time: ${qk[cur]} of ${q.length}.`:''}</p><div class="qkg">${q.map(([t,o],i)=>`<fieldset data-q="${i}"><legend>${t}</legend>${o.map((x,j)=>`<button class="o" data-o="${j}"><i></i>${x}</button>`).join('')}<p class="why" aria-live="polite"></p></fieldset>`).join('')}</div><div class="qkd" aria-live="polite"></div>`}
+ el.innerHTML=`<h2>Quick check</h2><p>Two questions about this lesson. ${qk[cur]!=null?`Last time: ${qk[cur]} of ${q.length}.`:''}</p><div class="qkg">${q.map(([t,o],i)=>`<fieldset data-q="${i}"><legend>${t}</legend>${o.map((x,j)=>`<button class="o" data-o="${j}"><i></i>${x}</button>`).join('')}<p class="why" aria-live="polite"></p></fieldset>`).join('')}</div><div class="qkd" aria-live="polite"></div>`}
 $('#lquiz').onclick=e=>{if(e.target.closest('[data-again]')){qkFor=null;renderQk();return}const b=e.target.closest('.o');if(!b)return;const f=b.closest('fieldset'),i=+f.dataset.q,[,,ans,why]=QK[cur][i],j=+b.dataset.o;if(qkNow[i]!=null)return;qkNow[i]=j===ans?1:0;
  f.querySelectorAll('.o').forEach((x,n)=>{x.disabled=true;if(n===ans){x.classList.add('r');x.querySelector('i').textContent='✓'}else if(n===j){x.classList.add('w');x.querySelector('i').textContent='✕'}});
  f.querySelector('.why').innerHTML=`<b>${j===ans?'Correct.':'Not quite.'}</b> ${why}`;
@@ -4019,6 +4041,9 @@ function route(){let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(
 addEventListener('hashchange',route);
 function openDeep(on){const d=$('#ldeep'),b=$('#deeptg');d.hidden=!on;b.setAttribute('aria-expanded',on);b.textContent=on?'Hide the notes':'Show notes, code and demos';if(on)dispatchEvent(new Event('resize'))}
 $('#deeptg').onclick=()=>openDeep($('#ldeep').hidden);
+
+/* skip link: the hash belongs to the router, so move focus by hand */
+$('#skip').onclick=e=>{e.preventDefault();const m=$('#content');m.focus();m.scrollIntoView({block:'start'})};
 
 /* mobile menu */
 function closeMenu(){app.classList.remove('menu')}
