@@ -5,7 +5,7 @@ A visual, beginner-friendly guide to AI: an Apple-style scrolling home page plus
 - `index.html`: the home page (scroll story about AI and current trends)
 - `academy.html`: the Academy, a lesson player where each step is a short animated diagram with a one-line caption
 
-Lessons use 3D objects modelled with [Sculta](https://github.com/wrong-nebula/sculta). The RAG and MCP lessons have fully illustrated scenes. Every diagram can switch between 3D and a flat drawn style.
+Lessons use 3D objects modelled with [Sculta](https://github.com/wrong-nebula/sculta). Six core lessons (LLMs, embeddings, RAG, tool use, MCP and the agent loop) are fully illustrated scenes, and every lesson ends with a two-question quick check. Every diagram can switch between 3D and a flat drawn style.
 
 ## Run it
 
@@ -17,7 +17,7 @@ Served with GitHub Pages from the `main` branch.
 
 ## Privacy
 
-The pages make no requests to other sites: no analytics, no cookies, no ads, and no fonts or scripts from outside services. The Inter font is bundled inside the pages. Each page also carries a Content Security Policy, so the browser itself refuses any request to another site, and a no-referrer policy, so following a course link does not tell that site where the visitor came from. Lesson progress and display preferences are kept only in the visitor's own browser (`localStorage`) and are never sent anywhere.
+The pages make no requests to other sites: no analytics, no cookies, no ads, and no fonts or scripts from outside services. The Inter font is bundled inside the pages. Each page also carries a Content Security Policy, so the browser itself refuses any request to another site, and a no-referrer policy, so following a course link does not tell that site where the visitor came from. Lesson progress, quick-check scores and display preferences are kept only in the visitor's own browser (`localStorage`) and are never sent anywhere.
 
 ## Credits
 
